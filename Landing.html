@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VK Spring Championship | Дизайн и Разработка</title>
+    <style>
+        /* --- 1. НАСТРОЙКИ СТИЛЯ (CSS VARIABLES) --- */
+        :root {
+            /* Корпоративные цвета VK */
+            --vk-blue: #0077FF;
+            --vk-blue-hover: #0066E0;
+            --vk-bg: #F2F3F5;
+            --vk-white: #FFFFFF;
+            --vk-text: #19191A;
+            --vk-text-secondary: #818C99;
+            
+            /* Акцентные цвета для чемпионата */
+            --accent-purple: #7F5AF0; /* Для направления Дизайн */
+            --accent-lime: #2CB67D;   /* Для направления Разработка */
+            
+            /* Шрифты */
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* --- 2. БАЗОВЫЙ СБРОС --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: var(--font-main);
+            background-color: var(--vk-bg);
+            color: var(--vk-text);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 3. КОМПОНЕНТЫ --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 12px; /* Фирменное скругление VK */
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--vk-blue);
+            color: var(--vk-white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--vk-blue-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 119, 255, 0.3);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--vk-blue);
+            color: var(--vk-blue);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--vk-blue);
+            color: var(--vk-white);
+        }
+
+        /* --- 4. HEADER --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #E1E3E6;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 22px;
+            color: var(--vk-text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vk-logo-box {
+            width: 36px;
+            height: 36px;
+            background: var(--vk-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: serif;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover { color: var(--vk-blue); }
+
+        /* Мобильное меню (скрыто на десктопе) */
+        .mobile-menu-btn { display: none; font-size: 24px; cursor: pointer; }
+
+        /* --- 5. HERO SECTION --- */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0F4FF 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text .highlight {
+            color: var(--vk-blue);
+            /* Градиентный текст */
+            background: linear-gradient(90deg, var(--vk-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: var(--vk-text-secondary);
+            margin-bottom: 40px;
+            max-width: 540px;
+        }
+
+        .dates-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #E8F0FE;
+            color: var(--vk-blue);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* Визуальный элемент справа */
+        .hero-visual {
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .hero-card {
+            background: var(--vk-white);
+            padding: 32px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            transform: rotateY(-10deg) rotateX(5deg);
+            transition: transform 0.5s ease;
+            border: 1px solid #E1E3E6;
+        }
+
+        .hero-card:hover {
+            transform: rotateY(0) rotateX(0);
+        }
+
+        .code-snippet {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: var(--accent-purple);
+            background: #F9F9F9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        /* --- 6. ABOUT SECTION --- */
+        .about {
+            padding: 100px 0;
+            background: var(--vk-white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .direction-card {
+            background: var(--vk-bg);
+            padding: 40px;
+            border-radius: 20px;
+            transition: 0.3s;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .direction-card:hover {
+            background: var(--vk-white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-color: var(--vk-blue);
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 24px;
+        }
+
+        .dir-dev .icon-box { background: rgba(44, 182, 125, 0.15); color: var(--accent-lime); }
+        .dir-des .icon-box { background: rgba(127, 90, 240, 0.15); color: var(--accent-purple); }
+
+        .direction-card h3 { font-size: 24px; margin-bottom: 12px; }
+        .direction-card p { color: var(--vk-text-secondary); }
+
+        /* --- 7. PRIZES SECTION --- */
+        .prizes {
+            padding: 100px 0;
+            background: var(--vk-text); /* Темная тема для контраста */
+            color: var(--vk-white);
+        }
+
+        .prizes .section-title { color: var(--vk-white); }
+
+        .prize-list {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .prize-item {
+            background: rgba(255,255,255,0.08);
+            padding: 40px 30px;
+            border-radius: 24px;
+            width: 300px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .prize-item:hover { transform: scale(1.05); background: rgba(255,255,255,0.12); }
+
+        .prize-rank { 
+            font-size: 64px; 
+            font-weight: 900; 
+            line-height: 1;
+            margin-bottom: 16px; 
+            display: block;
+            font-family: serif;
+        }
+
+        .rank-1 { color: #FFD700; text-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
+        .rank-2 { color: #C0C0C0; }
+        .rank-3 { color: #CD7F32; }
+
+        .prize-name { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+        .prize-desc { font-size: 14px; opacity: 0.7; }
+
+        /* --- 8. SUBSCRIPTION --- */
+        .subscribe {
+            padding: 80px 0;
+            background: linear-gradient(90deg, var(--vk-blue), var(--accent-purple));
+            color: var(--vk-white);
+            text-align: center;
+        }
+
+        .sub-form {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .sub-input {
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: none;
+            width: 320px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .sub-btn {
+            background: var(--vk-text);
+            color: var(--vk-white);
+            padding: 14px 32px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .sub-btn:hover { background: black; transform: translateY(-2px); }
+
+        /* --- 9. FOOTER --- */
+        footer {
+            background: var(--vk-white);
+            padding: 60px 0 30px;
+            border-top: 1px solid #E1E3E6;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-contacts p { color: var(--vk-text-secondary); margin-bottom: 5px; }
+
+        .socials { display: flex; gap: 12px; }
+        .social-btn {
+            width: 44px;
+            height: 44px;
+            background: var(--vk-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--vk-blue);
+        }
+        .social-btn:hover { background: var(--vk-blue); color: white; }
+
+        .copyright {
+            text-align: center;
+            color: var(--vk-text-secondary);
+            font-size: 14px;
+            padding-top: 30px;
+            border-top: 1px solid #E1E3E6;
+        }
+
+        /* --- 10. АДАПТИВНОСТЬ (MOBILE) --- */
+        @media (max-width: 900px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 42px; }
+            .hero-text p { margin: 0 auto 30px; }
+            .hero-buttons { justify-content: center; }
+            .hero-visual { display: none; /* Скрываем 3D карту на планшетах для простоты */ }
+            .nav-links { display: none; } /* Скрываем меню */
+            .mobile-menu-btn { display: block; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 { font-size: 32px; }
+            .section-title { font-size: 28px; }
+            .sub-input { width: 100%; }
+            .sub-btn { width: 100%; }
+            .footer-content { flex-direction: column; text-align: center; }
+            .prize-item { width: 100%; }
+        }
+
+        /* Анимация появления */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .photo_logo {
+            width: 200%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <div class="vk-logo-box">
+                    <img class="photo_logo" src="wk_logo.png">
+                </div>
+                <span>Competition</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#about">О чемпионате</a>
+                <a href="#prizes">Призы</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <a href="#subscribe" class="btn btn-primary" style="display: none; @media(min-width: 900px){display:inline-block;}">Участвовать</a>
+                <div class="mobile-menu-btn">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text fade-in">
+                <span class="dates-badge">📅 15 Марта — 20 Апреля 2024</span>
+                <h1>Твой код. <br>Твой дизайн. <br><span class="highlight">Твой успех.</span></h1>
+                <p>Весенний чемпионат для студентов колледжей и вузов. Покажи навыки в направлениях «Дизайн» и «Разработка» и получи оффер в VK.</p>
+                <div class="hero-buttons">
+                    <a href="#subscribe" class="btn btn-primary">Стать участником</a>
+                    <a href="#about" class="btn btn-outline">Подробнее</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual fade-in">
+                <div class="hero-card">
+                    <h3>🚀 Кейс от VK</h3>
+                    <p style="margin-top: 10px; color: var(--vk-text-secondary); font-size: 14px;">Разработай интерфейс для нового образовательного продукта или напиши бэкенд для высоконагруженной системы.</p>
+                    
+                    <div class="code-snippet">
+                        &lt;class="challenge"&gt;<br>
+                        &nbsp;&nbsp;status: "active"<br>
+                        &nbsp;&nbsp;difficulty: "hard"<br>
+                        &lt;/class&gt;
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Направления чемпионата</h2>
+                <p style="color: var(--vk-text-secondary); max-width: 600px; margin: 0 auto;">Выбери свою специализацию и решай реальные задачи от экспертов технологической компании.</p>
+            </div>
+            
+            <div class="cards-grid">
+                <!-- Card Dev -->
+                <div class="direction-card dir-dev fade-in">
+                    <div class="icon-box">&lt;/&gt;</div>
+                    <h3>Разработка</h3>
+                    <p>Frontend, Backend, Mobile. Решай задачи по архитектуре, алгоритмам и оптимизации кода.</p>
+                </div>
+                <!-- Card Design -->
+                <div class="direction-card dir-des fade-in">
+                    <div class="icon-box">🎨</div>
+                    <h3>Дизайн</h3>
+                    <p>UI/UX, Графический дизайн, Motion. Создавай визуальные решения, которыми будут пользоваться миллионы.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prizes Section -->
+    <section id="prizes" class="prizes">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Призовой фонд</h2>
+                <p style="color: rgba(255,255,255,0.7);">Борись за победу и ценные подарки</p>
+            </div>
+            
+            <div class="prize-list">
+                <div class="prize-item fade-in">
+                    <span class="prize-rank rank-1">1</span>
+                    <div class="prize-name">MacBook Pro</div>
+                    <div class="prize-desc">+ Стажировка в VK</div>
+                </div>
+                <div class="prize-item fade-in">
+                    <span class="prize-rank rank-2">2</span>
+                    <div class="prize-name">iPad Air</div>
+                    <div class="prize-desc">+ Фирменный мерч</div>
+                </div>
+                <div class="prize-item fade-in">
+                    <span class="prize-rank rank-3">3</span>
+                    <div class="prize-name">Мех. клавиатура</div>
+                    <div class="prize-desc">+ Сертификат в магазин</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription -->
+    <section id="subscribe" class="subscribe">
+        <div class="container fade-in">
+            <h2 style="font-size: 36px; font-weight: 800;">Не пропусти старт!</h2>
+            <p style="margin-top: 10px; opacity: 0.9; font-size: 18px;">Подпишись на рассылку, чтобы получить доступ к заданиям первым.</p>
+            <form class="sub-form" onsubmit="event.preventDefault(); alert('Спасибо! Вы подписаны на рассылку.');">
+                <input type="email" class="sub-input" placeholder="Твой email" required>
+                <button type="submit" class="sub-btn">Подписаться</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="vk-logo-box">VK</div>
+                    <span>Championship</span>
+                </div>
+                <div class="footer-contacts">
+                    <p>hello@vk-champ.ru</p>
+                    <p>+7 (999) 000-00-00</p>
+                </div>
+                <div class="socials">
+                    <a href="#" class="social-btn">VK</a>
+                    <a href="#" class="social-btn">TG</a>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2024 VK Championship. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Animation Script -->
+    <script>
+        // Скрипт для плавного появления элементов при скролле
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Анимировать только один раз
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
